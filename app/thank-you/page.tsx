@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { fulfillBooking } from "@/lib/fulfillment";
 import { formatEventDate, timeLabel, priceLabel } from "@/lib/booking";
+
+export const metadata: Metadata = { title: "Booking Confirmation | ATL Thrones", robots: { index: false, follow: true } };
 
 export default async function Page({
   searchParams,

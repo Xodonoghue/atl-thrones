@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy — ATL Throne Chairs",
   description:
     "How ATL Throne Chairs collects, uses, and protects your information, including SMS/text messaging data. We never share your information with third parties or for marketing.",

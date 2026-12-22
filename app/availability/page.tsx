@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import AvailabilityForm from "@/components/AvailabilityForm";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Check Throne Chair Rental Availability | ATL Thrones",
+  description: "Check availability for white-and-gold throne chair rentals in metro Atlanta. Choose one or two chairs and reserve your event date online.",
+  alternates: { canonical: "/availability" },
+};
 
 const steps = [
   {
@@ -86,7 +93,7 @@ export default function Page() {
           ))}
         </div>
         <p className="mt-6 text-center text-sm text-neutral-500">
-          Questions? <Link href="/info" className="text-gold-400 hover:text-gold-300">Learn more about how it works</Link>.
+          Questions? <Link href="/rental-details" className="text-gold-400 hover:text-gold-300">Learn more about how it works</Link>.
         </p>
       </section>
     </main>

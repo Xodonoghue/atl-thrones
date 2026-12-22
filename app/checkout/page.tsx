@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import CheckoutForm from "@/components/CheckoutForm";
+
+export const metadata: Metadata = { title: "Checkout | ATL Thrones", robots: { index: false, follow: true } };
 
 export default async function Page({
   searchParams,

@@ -1,5 +1,14 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+import { priceLabel, RENTAL_DURATION_HOURS } from "@/lib/booking";
+import { rentalSchema, rentalFaqs } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", title: "Throne Chair Rentals Atlanta | ATL Thrones", description: "White-and-gold throne chair rentals with free delivery and setup in the Atlanta service area." },
+};
 
 const occasions = [
   "Fulton",
@@ -43,6 +52,7 @@ const testimonials = [
 export default function Home() {
   return (
     <main className="bg-neutral-950 text-neutral-100">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(rentalSchema).replace(/</g, "\\u003c") }} />
       {/* ===== Hero ===== */}
       <section className="mx-auto max-w-6xl px-5 pt-20 pb-12 sm:pt-28">
         <div className="text-center">
@@ -50,19 +60,20 @@ export default function Home() {
             href="/availability"
             className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-gold-400"
           >
-            Atlanta&apos;s #1 throne chair rental
+            White &amp; gold throne chairs · Atlanta
             <span aria-hidden>→</span>
           </Link>
 
           <h1 className="mt-8 text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl">
-            Make Any Celebration
-            <br /> Extra Special.
+            Throne Chair Rentals
+            <br /> in Atlanta.
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-lg text-neutral-400">
-            ATL Thrones elevates your event with luxury white-and-gold throne
-            chair rentals — featuring hassle-free delivery and unforgettable
-            style.
+            Make your celebration extra special with white-and-gold throne chair
+            rentals for Atlanta weddings, baby showers, birthdays and quinceañeras.
+            {" "}{priceLabel()} per chair for {RENTAL_DURATION_HOURS} hours, with free delivery,
+            setup and pickup in our service area.
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-3">
@@ -79,7 +90,11 @@ export default function Home() {
 
           {/* Image below the CTA, in its original aspect ratio */}
           <div className="mx-auto mt-12 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.45)]">
-            <img
+            <Image
+              width={3600}
+              height={2400}
+              priority
+              sizes="(max-width: 768px) 100vw, 672px"
               src="/thrones/throne-white.jpg"
               alt="White and gold throne chair styled at an Atlanta event"
               className="aspect-[5/3] w-full object-cover object-[90%_100%]"
@@ -124,9 +139,12 @@ export default function Home() {
               key={f.title}
               className="overflow-hidden rounded-2xl border border-white/10 bg-neutral-900"
             >
-              <img
+              <Image
+                width={1800}
+                height={1200}
+                sizes="(max-width: 640px) 100vw, 50vw"
                 src={f.image}
-                alt={f.title}
+                alt="White-and-gold throne chair available to rent in Atlanta"
                 className="aspect-[16/10] w-full object-cover"
               />
               <div className="p-7">
@@ -154,7 +172,10 @@ export default function Home() {
 
         <div className="mt-14 grid items-center gap-10 md:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-white/10 shadow-lg">
-            <img
+            <Image
+              width={2736}
+              height={1824}
+              sizes="(max-width: 768px) 100vw, 50vw"
               src="/thrones/throne-gold.jpg"
               alt="Throne chair at a rooftop birthday celebration"
               className="aspect-[4/3] w-full object-cover"
@@ -192,6 +213,25 @@ export default function Home() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="rental-details" className="mx-auto max-w-6xl px-5 py-16">
+        <h2 id="rental-details" className="text-3xl font-bold">Atlanta throne chair rentals for your celebration</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {[
+            { title: "Weddings & sweetheart tables", text: "Reserve one or two matching white-and-gold chairs for the couple. Frame your sweetheart table or create a dedicated portrait spot with your wedding backdrop." },
+            { title: "Baby showers & birthdays", text: "Give the guest of honor a place to open gifts and take photos. The white upholstery and gold trim work with soft shower palettes or bold birthday decorations." },
+            { title: "Quinceañeras & sweet sixteens", text: "Make the birthday guest the focus of the celebration with a throne beside the cake table or photo backdrop. Plan the placement with your venue before delivery." },
+          ].map(({ title, text }) => <article key={title} className="rounded-2xl border border-white/10 bg-neutral-900 p-7"><h3 className="text-xl font-semibold">{title}</h3><p className="mt-3 leading-relaxed text-neutral-400">{text}</p></article>)}
+        </div>
+        <Link href="/rental-details" className="mt-6 inline-block text-gold-400 underline underline-offset-4">View rental pricing, delivery counties and booking details →</Link>
+      </section>
+
+      <section aria-labelledby="rental-faq" className="mx-auto max-w-4xl px-5 py-16">
+        <h2 id="rental-faq" className="text-3xl font-bold">Throne chair rental questions</h2>
+        <div className="mt-8 divide-y divide-white/10">
+          {rentalFaqs.map(({ question, answer }) => <details key={question} className="py-5"><summary className="cursor-pointer text-lg font-semibold text-white">{question}</summary><p className="mt-3 leading-relaxed text-neutral-400">{answer}</p></details>)}
         </div>
       </section>
 
@@ -274,9 +314,9 @@ export default function Home() {
               ATL THRONES
             </span>
           </div>
-          <nav className="flex items-center gap-7 text-sm text-neutral-400">
-            <Link href="/info" className="transition-colors hover:text-white">
-              About
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-5 text-sm text-neutral-400">
+            <Link href="/rental-details" className="transition-colors hover:text-white">
+              Rental details
             </Link>
             <Link href="/availability" className="transition-colors hover:text-white">
               Availability
@@ -284,9 +324,12 @@ export default function Home() {
             <Link href="/booking" className="transition-colors hover:text-white">
               Book
             </Link>
+            <a href="mailto:contact@atlthronechairs.com" className="hover:text-white">Contact</a>
+            <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <Link href="/terms" className="hover:text-white">Terms</Link>
           </nav>
           <p className="text-sm text-neutral-400">
-            © 2025 ATL Throne Chairs.
+            © {new Date().getFullYear()} ATL Throne Chairs.
           </p>
         </div>
       </footer>

@@ -15,9 +15,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ATL Thrones — Luxury Throne Chair Rentals in Atlanta",
+  metadataBase: new URL("https://atlthronechairs.com"),
+  title: "Throne Chair Rentals Atlanta | ATL Thrones",
   description:
-    "Atlanta's #1 throne chair rental business. White-and-gold throne chairs with free delivery and setup for weddings, birthdays, and every celebration.",
+    "Rent white-and-gold throne chairs in Atlanta for $175 per chair for 6 hours. Free delivery, setup and pickup in the service area. Check your event date online.",
+  openGraph: {
+    type: "website",
+    siteName: "ATL Thrones",
+    locale: "en_US",
+    images: [{ url: "/thrones/throne-white.jpg", width: 3600, height: 2400, alt: "White-and-gold throne chair from ATL Thrones" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/thrones/throne-white.jpg"],
+  },
 };
 
 export default function RootLayout({

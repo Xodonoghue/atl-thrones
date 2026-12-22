@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "SMS Terms & Conditions — ATL Throne Chairs",
   description:
     "Terms and conditions for the ATL Throne Chairs text-messaging customer-care program, including message frequency, rates, support contact, and opt-out instructions.",

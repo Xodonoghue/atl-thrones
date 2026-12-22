@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import RentalForm from "@/components/RentalForm"
+
+export const metadata: Metadata = { title: "Rental Request | ATL Thrones", robots: { index: false, follow: true } };
 
 export default function Page() {
 
